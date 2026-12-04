@@ -8,7 +8,6 @@ const TERRAIN_DATA:= {
 	Terrain.WALL: {"walkable": false, "cost": 0},
 }
 
-
 var grid_position: Vector2i
 
 var terrain: Terrain = Terrain.FLOOR
@@ -27,5 +26,10 @@ func set_terrain(new_terrain: Terrain) -> void:
 	return
 
 func is_occupied() -> bool:
-	return true
-	
+	return occupant != null
+
+func is_enterable() -> bool:
+	return walkable and not is_occupied()
+
+func clear_occupant() -> void:
+	occupant = null
